@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Industrial Theme Colors */
+  --m10-primary: #FFB700; /* Safety Yellow/Orange */
+  --m10-secondary: #111111; /* Dark Industrial Black */
+  --m10-secondary-foreground: #FAFAFA;
+  --m10-accent: #E5E5E5; /* Light Grey */
+  --m10-destructive: #EF4444; /* Red for errors/alerts */
+  
+  --background: #FFFFFF;
+  --foreground: #111111;
+  
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #FFB700;
 }
 
 @theme inline {
+  --color-m10-primary: var(--m10-primary);
+  --color-m10-secondary: var(--m10-secondary);
+  --color-m10-secondary-foreground: var(--m10-secondary-foreground);
+  --color-m10-accent: var(--m10-accent);
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-content: var(--font-inter);
+  --font-heading: var(--font-oswald);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-content), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), sans-serif;
 }

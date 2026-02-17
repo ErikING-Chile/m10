@@ -1,65 +1,141 @@
-import Image from "next/image";
+import { Hero } from "@/components/ui/hero";
+import { ServiceCard } from "@/components/ui/service-card";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/data/config";
+import Link from "next/link";
+import { ShieldCheck, HardHat, Clock, MapPin } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="flex flex-col gap-0">
+      <Hero
+        title="Arriendo de Grúas Torre y Grúas Móviles"
+        subtitle="Seguridad, experiencia y soporte para proyectos exigentes en construcción y minería."
+        primaryCtaText="Cotizar Ahora"
+        primaryCtaLink={siteConfig.links.cotizar_external}
+        secondaryCtaText="Ver Productos"
+        secondaryCtaLink="/productos"
+        image="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop"
+      />
+
+      {/* PRODUCTS SECTION */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold font-heading mb-4 uppercase">Nuestros Equipos</h2>
+            <div className="w-24 h-1 bg-m10-primary mx-auto rounded-full" />
+            <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
+              Contamos con una flota moderna y certificada para cubrir todas las necesidades de elevación y carga de su proyecto.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <ServiceCard
+              title="Grúas Móviles"
+              description="Equipos versátiles para izajes rápidos y precisos. Ideales para montajes industriales y obras civiles."
+              features={["Alta capacidad de carga", "Movilidad todo terreno", "Operadores certificados"]}
+              image="https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?q=80&w=2070&auto=format&fit=crop"
+              link="/productos/gruas-moviles"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <ServiceCard
+              title="Grúas Torre"
+              description="Soluciones de altura para grandes edificaciones. Eficiencia y seguridad en el manejo de materiales."
+              features={["Gran alcance y altura", "Menor consumo eléctrico", "Soporte técnico 24/7"]}
+              image="https://images.unsplash.com/photo-1582046808794-0dc4c389ea1c?q=80&w=2070&auto=format&fit=crop"
+              link="/productos/gruas-torre"
+            />
+            <ServiceCard
+              title="Alzaprimas & Andamios"
+              description="Sistemas de soporte y acceso seguro para trabajadores en altura. Cumplen con normativa vigente."
+              features={["Montaje rápido", "Acero galvanizado", "Certificación de calidad"]}
+              image="https://images.unsplash.com/photo-1599700403969-fde354896320?q=80&w=2000&auto=format&fit=crop"
+              link="/productos/alzaprimas-andamios"
+            />
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* WHY M10 - PILLARS */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div className="flex flex-col items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+              <div className="w-16 h-16 bg-m10-primary/10 rounded-full flex items-center justify-center mb-6 text-m10-primary">
+                <ShieldCheck size={40} />
+              </div>
+              <h3 className="text-xl font-bold mb-3 font-heading uppercase">Seguridad Primero</h3>
+              <p className="text-gray-500">
+                Nuestros estándares cumplen con las normativas más exigentes. Mantenimiento riguroso y equipos certificados.
+              </p>
+            </div>
+            <div className="flex flex-col items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+              <div className="w-16 h-16 bg-m10-primary/10 rounded-full flex items-center justify-center mb-6 text-m10-primary">
+                <Clock size={40} />
+              </div>
+              <h3 className="text-xl font-bold mb-3 font-heading uppercase">Compromiso y Tiempo</h3>
+              <p className="text-gray-500">
+                Sabemos que el tiempo en obra es dinero. Nos comprometemos con la disponibilidad y respuesta rápida.
+              </p>
+            </div>
+            <div className="flex flex-col items-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+              <div className="w-16 h-16 bg-m10-primary/10 rounded-full flex items-center justify-center mb-6 text-m10-primary">
+                <HardHat size={40} />
+              </div>
+              <h3 className="text-xl font-bold mb-3 font-heading uppercase">Expertos Calificados</h3>
+              <p className="text-gray-500">
+                Operadores y técnicos con años de experiencia en grúas Liebherr, Potain, Comansa y más.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LOCATION & CONTACT */}
+      <section className="py-0 relative">
+        <div className="flex flex-col md:flex-row h-auto md:h-[500px]">
+          {/* MAP */}
+          <div className="w-full md:w-1/2 h-[400px] md:h-full bg-gray-200">
+            <iframe
+              src={siteConfig.contact.map_url}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Ubicación M10"
+              className="grayscale hover:grayscale-0 transition-all duration-500"
+            ></iframe>
+          </div>
+
+          {/* INFO */}
+          <div className="w-full md:w-1/2 bg-m10-secondary text-white p-12 flex flex-col justify-center">
+            <h2 className="text-3xl font-bold font-heading mb-6 uppercase">Estamos Ubicados en Lampa</h2>
+            <div className="space-y-6 text-gray-300">
+              <div className="flex items-start gap-4">
+                <MapPin className="text-m10-primary mt-1" />
+                <div>
+                  <p className="text-white font-bold">Dirección Central</p>
+                  <p>{siteConfig.contact.address}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <Clock className="text-m10-primary mt-1" />
+                <div>
+                  <p className="text-white font-bold">Horario de Atención</p>
+                  <p>{siteConfig.contact.schedule}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-10">
+              <Button size="lg" className="bg-m10-primary text-black font-bold w-full md:w-auto" asChild>
+                <Link href="/contacto">Ir a Página de Contacto</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
